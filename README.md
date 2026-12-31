@@ -8,7 +8,8 @@
 <p align="center">
 <a href="https://gpsn0w.github.io/DODO-OS-desktop/">Сайт</a> ·
 <a href="https://gpsn0w.github.io/DODO-OS-desktop/#download">Изтегляне</a> ·
-<a href="LICENSE">Лиценз</a>
+<a href="LICENSE">Лиценз</a> ·
+<a href="https://www.facebook.com/people/DODO-Assistant/61596719130981/">Facebook</a>
 </p>
 
 <p align="center"><img src="img/desktop.webp" width="820" alt="Десктопът на DODO OS"></p>
