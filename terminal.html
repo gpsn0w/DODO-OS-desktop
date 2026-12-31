@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Терминалът в Recovery — DODO OS</title><link rel="icon" href="favicon.png">
+<meta name="description" content="Командите в терминала на DODO Recovery: какво има на диска, защо нещо не стана, интернет, спасяване на файлове на флашка.">
+<style>@font-face{font-family:'Share Tech Mono';src:url('share-tech-mono-400.woff2') format('woff2')}@font-face{font-family:'Orbitron';src:url('orbitron.woff2') format('woff2')}
+:root{--g:#22c55e;--t:#d6ffe9;--m:#8fbfa3;--l:#1d4a31}
+*{box-sizing:border-box}body{margin:0;background:#020403;color:var(--t);font-family:system-ui,sans-serif;line-height:1.6}
+.w{max-width:900px;margin:0 auto;padding:60px 24px 100px}
+a{color:var(--g);text-decoration:none}.back{font-family:'Share Tech Mono',monospace;letter-spacing:2px;font-size:13px}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5vw,46px);margin:40px 0 8px;letter-spacing:1px}
+.lead{color:var(--m);margin:0 0 40px;max-width:640px}
+h2{font-family:'Share Tech Mono',monospace;font-weight:400;font-size:13px;letter-spacing:3px;color:var(--g);margin:56px 0 18px;display:flex;gap:14px;align-items:center}
+h2::after{content:"";flex:1;height:1px;background:var(--l)}
+.c{border:1px solid var(--l);border-radius:12px;background:#04110a;margin:12px 0;overflow:hidden}
+.c .cmd{display:flex;align-items:center;gap:12px;padding:14px 16px;font-family:'Share Tech Mono',ui-monospace,monospace;font-size:15px;color:#bfffd9;border-bottom:1px solid var(--l);overflow-x:auto;white-space:pre}
+.c .cmd::before{content:"$";color:var(--g);opacity:.7}
+.c .cmd code{flex:1}
+.c button{flex:none;background:none;border:1px solid var(--l);color:var(--m);border-radius:8px;padding:5px 10px;font:12px 'Share Tech Mono',monospace;letter-spacing:1px;cursor:pointer}
+.c button:hover{color:var(--g);border-color:var(--g)}
+.c p{margin:0;padding:12px 16px;color:var(--m);font-size:14.5px}
+.note{border-left:2px solid var(--g);padding:10px 16px;color:var(--m);font-size:14.5px;margin:16px 0;background:#04110a}
+.warn{border-left-color:#f87171}.warn b{color:#fca5a5}
+ol{color:var(--m);padding-left:20px}li{margin:6px 0}
+i.v{font-style:normal;color:#fde68a}
+.map{font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--m);border:1px solid var(--l);border-radius:12px;padding:16px 18px;background:#04110a;line-height:1.9}
+.map b{color:#bfffd9;font-weight:400;display:inline-block;min-width:270px}
+footer{margin-top:80px;color:#3d6b52;font:12px 'Share Tech Mono',monospace;letter-spacing:2px}</style></head>
+<body><div class="w">
+<a class="back" href="./">← DODO OS</a>
+<h1>Терминалът в Recovery</h1>
+<p class="lead">За напреднали. Командите вървят с пълни права върху диска — пиши само това, което разбираш. За всичко обикновено (стартиране, пароли, файлове, преинсталиране) има бутони в Recovery.</p>
+
+<h2>01 · КАК СЕ ОТВАРЯ</h2>
+<ol>
+<li>Recovery → <b>Терминал</b>.</li>
+<li>Въведи паролата, с която влизаш в DODO OS (пази компютъра, ако бъде откраднат).</li>
+<li>Започваш в системата на диска. <code>clear</code> чисти екрана, <b>■ СПРИ</b> спира команда, която виси.</li>
+</ol>
+<div class="note">Навсякъде по-долу <i class="v">ЖЪЛТОТО</i> е нещо, което сменяш със своето — име, флашка, мрежа.</div>
+
+<h2>02 · КАКВО ИМА НА ДИСКА</h2>
+<div class="map">
+<b>/mnt/dodo</b>системата, която стартира<br>
+<b>/mnt/dodo-top/@home/<i class="v">ИМЕ</i></b>твоите файлове — Документи, Снимки, Музика…<br>
+<b>/mnt/dodo-top/@before-reinstall-…</b>системата отпреди преинсталиране<br>
+<b>/mnt/dodo-top/@failed-…</b>неуспял опит — оставен настрана, за да се види защо<br>
+<b>/mnt/dodo-top/@snapshots</b>точките за „Върни предишна версия“
+</div>
+<div class="c"><div class="cmd"><code>ls /mnt/dodo-top</code><button>КОПИРАЙ</button></div><p>Кои системи и копия има на диска.</p></div>
+<div class="c"><div class="cmd"><code>lsblk -o NAME,SIZE,LABEL,MOUNTPOINT</code><button>КОПИРАЙ</button></div><p>Всички дискове и флашки. <b>DODO</b> е системата, <b>DODO-REC</b> е Recovery.</p></div>
+<div class="c"><div class="cmd"><code>df -h /mnt/dodo-top</code><button>КОПИРАЙ</button></div><p>Колко място е свободно.</p></div>
+
+<h2>03 · ЗАЩО НЕЩО НЕ СТАНА</h2>
+<div class="c"><div class="cmd"><code>tail -n 40 /run/dodo-recovery.log</code><button>КОПИРАЙ</button></div><p>Всичко, което Recovery е правило сега — коя стъпка и какво е отговорил компютърът. Най-отдолу е причината.</p></div>
+<div class="c"><div class="cmd"><code>tail -n 40 /mnt/dodo/var/log/dodo-recovery.log</code><button>КОПИРАЙ</button></div><p>Същото, от предишен път (пази се в системата при грешка).</p></div>
+<div class="note">Ако пишеш за помощ — снимай тези редове с телефона и ги прати.</div>
+
+<h2>04 · ИНТЕРНЕТ</h2>
+<div class="c"><div class="cmd"><code>nmcli device wifi list</code><button>КОПИРАЙ</button></div><p>Мрежите наоколо.</p></div>
+<div class="c"><div class="cmd"><code>nmcli device wifi connect "<i class="v">ИМЕ НА МРЕЖАТА</i>" password "<i class="v">ПАРОЛА</i>"</code><button>КОПИРАЙ</button></div><p>Свързване. (По-лесно: бутонът <b>Wi-Fi</b> в Recovery.)</p></div>
+<div class="c"><div class="cmd"><code>ping -c 3 1.1.1.1</code><button>КОПИРАЙ</button></div><p>Има ли интернет. Три реда с „time=“ значи да.</p></div>
+
+<h2>05 · ФАЙЛОВЕ НА ФЛАШКА</h2>
+<div class="c"><div class="cmd"><code>lsblk -o NAME,SIZE,LABEL</code><button>КОПИРАЙ</button></div><p>Сложи флашката и намери името ѝ по размера — например <i class="v">sdb1</i>.</p></div>
+<div class="c"><div class="cmd"><code>mkdir -p /mnt/usb &amp;&amp; mount /dev/<i class="v">sdb1</i> /mnt/usb</code><button>КОПИРАЙ</button></div><p>Отваря флашката.</p></div>
+<div class="c"><div class="cmd"><code>cp -a /mnt/dodo-top/@home/<i class="v">ИМЕ</i>/Документи /mnt/usb/</code><button>КОПИРАЙ</button></div><p>Копира папка. Сменяй „Документи“ със „Снимки“, „Музика“…</p></div>
+<div class="c"><div class="cmd"><code>sync &amp;&amp; umount /mnt/usb</code><button>КОПИРАЙ</button></div><p>Затваря флашката безопасно — чак после я вади.</p></div>
+
+<h2>06 · ДИСКЪТ</h2>
+<div class="c"><div class="cmd"><code>btrfs scrub start -B /mnt/dodo-top</code><button>КОПИРАЙ</button></div><p>Проверява всеки файл на диска. Отнема минути. „0 errors“ значи, че е здрав.</p></div>
+<div class="c"><div class="cmd"><code>btrfs subvolume delete /mnt/dodo-top/@failed-<i class="v">ДАТА</i></code><button>КОПИРАЙ</button></div><p>Маха неуспял опит, когато ти трябва място. Името го копирай от <code>ls /mnt/dodo-top</code>.</p></div>
+<div class="note warn"><b>Никога</b> не трий <b>@</b> (системата) и <b>@home</b> (файловете ти). Те не се връщат.</div>
+
+<footer>DODO OS · DODO RECOVERY</footer>
+</div>
+<script>document.querySelectorAll('.c button').forEach(b => b.addEventListener('click', () => {
+  const t = b.parentElement.querySelector('code').innerText; navigator.clipboard && navigator.clipboard.writeText(t).then(() => { b.textContent = 'КОПИРАНО ✓'; setTimeout(() => b.textContent = 'КОПИРАЙ', 1400); });
+}));</script>
+</body></html>
