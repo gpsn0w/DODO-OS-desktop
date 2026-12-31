@@ -95,7 +95,7 @@ h1 .os { display: flex; align-items: center; gap: 0; color: var(--g); }
 #dodo-hero-core { position: absolute; inset: 6%; }
 #dodo-hero-core canvas { width: 100% !important; height: 100% !important; }
 .reticle svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.reticle .sp { transform-origin: 200px 200px; animation: rot 40s linear infinite; }
+.reticle .sp { transform-origin: 200px 200px; }
 @keyframes rot { to { transform: rotate(360deg); } }
 .reticle .tag { position: absolute; font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--t3); }
 .reticle .tag b { color: var(--g); font-weight: 400; }
@@ -108,9 +108,6 @@ h1 .os { display: flex; align-items: center; gap: 0; color: var(--g); }
 .fig img { display: block; width: 100%; height: auto; }
 .fig figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--t3); }
 .fig figcaption b { color: var(--g); font-weight: 400; }
-.fig .scan { position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; background: var(--g); box-shadow: 0 0 14px var(--g); opacity: 0; z-index: 2; }
-.fig.in .scan { animation: scan 1.6s cubic-bezier(.6,0,.3,1) forwards; }
-@keyframes scan { 0% { top: 6px; opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
 .fig .fr img { clip-path: inset(0 0 100% 0); transition: clip-path 1.6s cubic-bezier(.6,0,.3,1); }
 .fig.in .fr img { clip-path: inset(0 0 0 0); }
 
@@ -209,12 +206,7 @@ body.mv #glow { opacity: 1; }
 h1 { position: relative; }
 h1 .ch { display: inline-block; opacity: 0; transform: translateY(.3em) scaleY(1.5); filter: blur(8px); animation: chIn .75s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 75ms + .3s); }
 @keyframes chIn { to { opacity: 1; transform: none; filter: none; } }
-h1::after { content: ""; position: absolute; left: -2%; right: -2%; top: 0; height: 2px; background: var(--g); box-shadow: 0 0 22px var(--g); opacity: 0; animation: sweep 1.1s 1s cubic-bezier(.6,0,.3,1) forwards; pointer-events: none; }
-@keyframes sweep { 0% { top: 0; opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 /* ── мерникът около ядрото ── */
-.reticle .orb, .reticle .arc { transform-origin: 200px 200px; }
-.reticle .orb { animation: rot 14s linear infinite; }
-.reticle .arc { animation: rot 9s linear infinite reverse; }
 .reticle .pl { transform-origin: 200px 200px; animation: ping 3.6s ease-out infinite; }
 @keyframes ping { 0% { transform: scale(.55); opacity: .9; } 100% { transform: scale(1.05); opacity: 0; } }
 /* ── редовете влизат отляво, плочките на каскада ── */
@@ -305,8 +297,6 @@ h1::after { content: ""; position: absolute; left: -2%; right: -2%; top: 0; heig
         <g class="sp"><circle cx="200" cy="200" r="180" stroke="#1d4a31" stroke-dasharray="2 10"/>
           <path d="M200 14v14M200 372v14M14 200h14M372 200h14" stroke="#22c55e"/></g>
         <circle class="pl" cx="200" cy="200" r="190" stroke="#22c55e" stroke-opacity=".35"/>
-        <g class="arc"><path d="M200 22 A178 178 0 0 1 354 111" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></g>
-        <g class="orb"><circle cx="200" cy="4" r="3.2" fill="#4ade80"/></g>
         <path d="M60 60h26M60 60v26M340 60h-26M340 60v26M60 340h26M60 340v-26M340 340h-26M340 340v-26" stroke="#2f7a4f"/>
       </svg>
       <div id="dodo-hero-core"></div>
@@ -319,12 +309,12 @@ h1::after { content: ""; position: absolute; left: -2%; right: -2%; top: 0; heig
     <div class="mh"><span class="n">01</span><span>ДЕСКТОП</span><span class="ln"></span><span>01/05</span></div>
     <h2 class="rv">Самият DODO <span class="g">е десктопът.</span></h2>
     <p class="p rv">Програмите се отварят на мястото на DODO прозорците. Натиснеш „—“ и се прибират в лентата вляво. Едно цъкване и се връщат.</p>
-    <figure class="fig big"><div class="fr"><span class="scan"></span><img src="img/desktop.webp" alt="Десктопът на DODO OS" loading="lazy"></div>
+    <figure class="fig big"><div class="fr"><img src="img/desktop.webp" alt="Десктопът на DODO OS" loading="lazy"></div>
       <figcaption><span><b>FIG.01</b> — ДЕСКТОП</span><span>DODO OS</span></figcaption></figure>
     <div class="duo">
-      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/boot.webp" alt="Пускане" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><img src="img/boot.webp" alt="Пускане" loading="lazy"></div>
         <figcaption><span><b>FIG.02</b> — ПУСКАНЕ</span><span>ЯДРОТО СЕ СГЛОБЯВА</span></figcaption></figure>
-      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/lock.webp" alt="Вход" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><img src="img/lock.webp" alt="Вход" loading="lazy"></div>
         <figcaption><span><b>FIG.03</b> — ВХОД</span><span>САМО ТВОЯТА ПАРОЛА</span></figcaption></figure>
     </div>
   </div>
@@ -343,9 +333,9 @@ h1::after { content: ""; position: absolute; left: -2%; right: -2%; top: 0; heig
       <div class="row rv"><span class="i">02.5</span><h3>Обновления</h3><p>Едно „ОБНОВИ СЕГА“ за системата, DODO и браузъра. Преди всяко се пази точка за връщане.</p><span class="s y">В РАБОТА</span></div>
     </div>
     <div class="duo">
-      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/office.webp" alt="Офис" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><img src="img/office.webp" alt="Офис" loading="lazy"></div>
         <figcaption><span><b>FIG.04</b> — ОФИС · ДОКУМЕНТ</span><span>.DOCX</span></figcaption></figure>
-      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/browser.webp" alt="Браузър" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><img src="img/browser.webp" alt="Браузър" loading="lazy"></div>
         <figcaption><span><b>FIG.05</b> — БРАУЗЪР</span><span>БЕЗ РЕКЛАМИ</span></figcaption></figure>
     </div>
   </div>
@@ -391,7 +381,7 @@ h1::after { content: ""; position: absolute; left: -2%; right: -2%; top: 0; heig
         </div>
       </div>
       <div style="display:grid;gap:26px">
-        <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/recovery.webp" alt="Recovery" loading="lazy"></div>
+        <figure class="fig"><div class="fr"><img src="img/recovery.webp" alt="Recovery" loading="lazy"></div>
           <figcaption><span><b>FIG.06</b> — RECOVERY</span><span>КАКВО ДА ОПРАВИМ?</span></figcaption></figure>
       </div>
     </div>
