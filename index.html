@@ -108,6 +108,9 @@ h1 .os { display: flex; align-items: center; gap: 0; color: var(--g); }
 .fig img { display: block; width: 100%; height: auto; }
 .fig figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--t3); }
 .fig figcaption b { color: var(--g); font-weight: 400; }
+.fig .scan { position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; background: var(--g); box-shadow: 0 0 14px var(--g); opacity: 0; z-index: 2; }
+.fig.in .scan { animation: scan 1.6s cubic-bezier(.6,0,.3,1) forwards; }
+@keyframes scan { 0% { top: 6px; opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
 .fig .fr img { clip-path: inset(0 0 100% 0); transition: clip-path 1.6s cubic-bezier(.6,0,.3,1); }
 .fig.in .fr img { clip-path: inset(0 0 0 0); }
 
@@ -309,12 +312,12 @@ h1 .ch { display: inline-block; opacity: 0; transform: translateY(.3em) scaleY(1
     <div class="mh"><span class="n">01</span><span>ДЕСКТОП</span><span class="ln"></span><span>01/05</span></div>
     <h2 class="rv">Самият DODO <span class="g">е десктопът.</span></h2>
     <p class="p rv">Програмите се отварят на мястото на DODO прозорците. Натиснеш „—“ и се прибират в лентата вляво. Едно цъкване и се връщат.</p>
-    <figure class="fig big"><div class="fr"><img src="img/desktop.webp" alt="Десктопът на DODO OS" loading="lazy"></div>
+    <figure class="fig big"><div class="fr"><span class="scan"></span><img src="img/desktop.webp" alt="Десктопът на DODO OS" loading="lazy"></div>
       <figcaption><span><b>FIG.01</b> — ДЕСКТОП</span><span>DODO OS</span></figcaption></figure>
     <div class="duo">
-      <figure class="fig"><div class="fr"><img src="img/boot.webp" alt="Пускане" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/boot.webp" alt="Пускане" loading="lazy"></div>
         <figcaption><span><b>FIG.02</b> — ПУСКАНЕ</span><span>ЯДРОТО СЕ СГЛОБЯВА</span></figcaption></figure>
-      <figure class="fig"><div class="fr"><img src="img/lock.webp" alt="Вход" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/lock.webp" alt="Вход" loading="lazy"></div>
         <figcaption><span><b>FIG.03</b> — ВХОД</span><span>САМО ТВОЯТА ПАРОЛА</span></figcaption></figure>
     </div>
   </div>
@@ -333,9 +336,9 @@ h1 .ch { display: inline-block; opacity: 0; transform: translateY(.3em) scaleY(1
       <div class="row rv"><span class="i">02.5</span><h3>Обновления</h3><p>Едно „ОБНОВИ СЕГА“ за системата, DODO и браузъра. Преди всяко се пази точка за връщане.</p><span class="s y">В РАБОТА</span></div>
     </div>
     <div class="duo">
-      <figure class="fig"><div class="fr"><img src="img/office.webp" alt="Офис" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/office.webp" alt="Офис" loading="lazy"></div>
         <figcaption><span><b>FIG.04</b> — ОФИС · ДОКУМЕНТ</span><span>.DOCX</span></figcaption></figure>
-      <figure class="fig"><div class="fr"><img src="img/browser.webp" alt="Браузър" loading="lazy"></div>
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/browser.webp" alt="Браузър" loading="lazy"></div>
         <figcaption><span><b>FIG.05</b> — БРАУЗЪР</span><span>БЕЗ РЕКЛАМИ</span></figcaption></figure>
     </div>
   </div>
@@ -381,7 +384,7 @@ h1 .ch { display: inline-block; opacity: 0; transform: translateY(.3em) scaleY(1
         </div>
       </div>
       <div style="display:grid;gap:26px">
-        <figure class="fig"><div class="fr"><img src="img/recovery.webp" alt="Recovery" loading="lazy"></div>
+        <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/recovery.webp" alt="Recovery" loading="lazy"></div>
           <figcaption><span><b>FIG.06</b> — RECOVERY</span><span>КАКВО ДА ОПРАВИМ?</span></figcaption></figure>
       </div>
     </div>
