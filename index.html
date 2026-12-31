@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DODO OS</title>
+<meta name="description" content="DODO OS — операционна система, в която самият DODO е десктопът. Офис, браузър, Recovery и защита на диска. Безплатно, без реклами, без следене.">
+<meta name="theme-color" content="#020403">
+<meta property="og:title" content="DODO OS">
+<meta property="og:description" content="Палиш компютъра — и си в DODO. Безплатно, без реклами, без следене.">
+<meta property="og:image" content="https://gpsn0w.github.io/DODO-OS-desktop/og.jpg">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face { font-family: 'Orbitron'; font-weight: 400 900; font-display: swap; src: url('orbitron.woff2') format('woff2'); }
+@font-face { font-family: 'Share Tech Mono'; font-weight: 400; font-display: swap; src: url('share-tech-mono-400.woff2') format('woff2'); }
+:root {
+  --bg: #020403; --g: #22c55e; --gb: #4ade80; --gl: #b7f7cf; --t: #d6ffe9; --t2: #8fbfa3; --t3: #4f7a62;
+  --l: #0f2a1b; --l2: #1d4a31; --l3: #2f7a4f; --red: #ef4444;
+  --head: 'Orbitron', system-ui, sans-serif; --mono: 'Share Tech Mono', ui-monospace, monospace; --body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rail: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { color: var(--t); font-family: var(--body); background: var(--bg); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--g); color: #000; }
+#bgField { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .35; }
+
+.hud { position: fixed; inset: 0; pointer-events: none; z-index: 80; }
+.hud i { position: absolute; width: 22px; height: 22px; border: 1px solid var(--l3); }
+.hud .a { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+.hud .b { top: 12px; right: 12px; border-left: 0; border-bottom: 0; }
+.hud .c { bottom: 12px; left: 12px; border-right: 0; border-top: 0; }
+.hud .d { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 56px; display: flex; align-items: center; gap: 28px; padding: 0 44px;
+  background: linear-gradient(var(--bg) 60%, transparent); font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--t2); }
+.top .logo { display: flex; align-items: center; gap: 10px; color: var(--t); font-family: var(--head); font-weight: 800; letter-spacing: 4px; font-size: 14px; }
+.top .logo img { width: 30px; height: 30px; filter: drop-shadow(0 0 8px rgba(34,197,94,.55)); }
+.top .logo .g, .fl .g { color: var(--g); }
+.top nav { display: flex; gap: 22px; margin-left: auto; }
+.top nav a { position: relative; padding: 4px 0; }
+.top nav a::before { content: attr(data-n) " "; color: var(--t3); }
+.top nav a:hover, .top nav a.on { color: var(--g); }
+.top nav a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--g); }
+.top .clk { color: var(--g); min-width: 76px; text-align: right; }
+.rail { position: fixed; z-index: 70; top: 50%; font-family: var(--mono); font-size: 10px; letter-spacing: 3px; color: var(--t3); writing-mode: vertical-rl; }
+.rail.l { left: 18px; transform: translateY(-50%) rotate(180deg); }
+.rail.r { right: 18px; transform: translateY(-50%); }
+.rail b { color: var(--g); font-weight: 400; }
+.bot { position: fixed; left: 44px; right: 44px; bottom: 14px; z-index: 70; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 3px; color: var(--t3); pointer-events: none; }
+.bot .ok { color: var(--g); } .bot .ok::before { content: "■ "; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+#boot { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: opacity .5s, visibility .5s; }
+#boot pre { font-family: var(--mono); font-size: 13px; line-height: 1.9; color: var(--t2); min-width: 300px; }
+#boot pre b { color: var(--g); font-weight: 400; }
+#boot.gone { opacity: 0; visibility: hidden; }
+
+main { position: relative; z-index: 1; }
+.w { width: min(1240px, calc(100vw - 2 * var(--rail) - 40px)); margin: 0 auto; }
+
+.mod { padding: 140px 0 40px; }
+.mh { display: flex; align-items: center; gap: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 3px; color: var(--t3); margin-bottom: 46px; }
+.mh .n { color: var(--g); }
+.mh .ln { flex: 1; height: 1px; background: var(--l2); position: relative; overflow: hidden; }
+.mh .ln::after { content: ""; position: absolute; inset: 0; background: var(--g); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.7,0,.2,1); }
+.mod.in .mh .ln::after { transform: scaleX(1); }
+h2 { font-family: var(--head); font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 5.2vw, 76px); line-height: .98; letter-spacing: 1px; max-width: 15ch; }
+h2 .g { color: var(--g); }
+.p { font-size: 18px; line-height: 1.65; color: var(--t2); max-width: 54ch; margin-top: 22px; }
+.p b { color: var(--t); font-weight: 600; }
+
+.btn { --c: var(--g); display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 26px; font-family: var(--mono); font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+  color: #021108; background: var(--c); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); transition: background .15s, color .15s; cursor: pointer; border: 0; }
+.btn:hover { background: var(--t); }
+.btn.o { color: var(--t); background: transparent; box-shadow: inset 0 0 0 1px var(--l3); clip-path: none; }
+.btn.o:hover { color: #021108; background: var(--g); box-shadow: none; }
+.btn[aria-disabled="true"] { --c: #143322; color: var(--t2); cursor: default; }
+.btn[aria-disabled="true"]:hover { background: #143322; color: var(--t2); }
+.btn .k { opacity: .6; }
+
+.hero { min-height: 100vh; display: grid; align-items: center; padding: 90px 0 70px; }
+.hero .w { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; align-items: center; }
+.hero .id { font-family: var(--mono); font-size: 12px; letter-spacing: 3px; color: var(--t3); display: flex; gap: 16px; flex-wrap: wrap; }
+.hero .id b { color: var(--g); font-weight: 400; }
+h1 { font-family: var(--head); font-weight: 900; font-size: clamp(76px, 12vw, 188px); line-height: .82; letter-spacing: -2px; margin: 26px 0 0; color: var(--t); }
+h1 .os { display: flex; align-items: center; gap: 22px; color: var(--g); }
+.hero .p { font-size: 20px; margin-top: 34px; }
+.hero .cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+.read { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 54px; border-top: 1px solid var(--l2); max-width: 620px; }
+.read div { padding: 14px 14px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--t3); }
+.read div + div { padding-left: 14px; border-left: 1px solid var(--l); }
+.read b { display: block; font-family: var(--head); font-size: 26px; font-weight: 700; color: var(--t); letter-spacing: 0; margin-top: 6px; }
+.reticle { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; margin-left: auto; }
+#dodo-hero-core { position: absolute; inset: 6%; }
+#dodo-hero-core canvas { width: 100% !important; height: 100% !important; }
+.reticle svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.reticle .sp { transform-origin: 200px 200px; animation: rot 40s linear infinite; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.reticle .tag { position: absolute; font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--t3); }
+.reticle .tag b { color: var(--g); font-weight: 400; }
+
+.fig { position: relative; }
+.fig .fr { position: relative; border: 1px solid var(--l2); background: #010201; padding: 6px; }
+.fig .fr::before, .fig .fr::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--g); z-index: 2; }
+.fig .fr::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.fig .fr::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+.fig img { display: block; width: 100%; height: auto; }
+.fig figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--t3); }
+.fig figcaption b { color: var(--g); font-weight: 400; }
+.fig .scan { position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; background: var(--g); box-shadow: 0 0 14px var(--g); opacity: 0; z-index: 2; }
+.fig.in .scan { animation: scan 1.6s cubic-bezier(.6,0,.3,1) forwards; }
+@keyframes scan { 0% { top: 6px; opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
+.fig .fr img { clip-path: inset(0 0 100% 0); transition: clip-path 1.6s cubic-bezier(.6,0,.3,1); }
+.fig.in .fr img { clip-path: inset(0 0 0 0); }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 70px; }
+.big { margin-top: 70px; }
+
+.spec { border-top: 1px solid var(--l2); }
+.row { display: grid; grid-template-columns: 70px 1.1fr 2fr 130px; gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--l); position: relative; transition: background .2s; }
+.row::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--g); transition: width .5s; }
+.row:hover { background: linear-gradient(90deg, rgba(34,197,94,.06), transparent 70%); }
+.row:hover::before { width: 100%; }
+.row .i { font-family: var(--mono); font-size: 12px; color: var(--t3); letter-spacing: 2px; }
+.row h3 { font-family: var(--head); font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+.row p { color: var(--t2); line-height: 1.6; font-size: 16px; }
+.row p b { color: var(--t); font-weight: 600; }
+.row .s { justify-self: end; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--g); border: 1px solid var(--l3); padding: 4px 8px; }
+.row .s.y { color: #fbbf24; border-color: #5c4a14; }
+
+.two { display: grid; grid-template-columns: 1fr 1.05fr; gap: 70px; align-items: start; }
+.pts { margin-top: 40px; border-top: 1px solid var(--l); }
+.pts div { display: grid; grid-template-columns: 34px 1fr; padding: 18px 0; border-bottom: 1px solid var(--l); color: var(--t2); line-height: 1.6; }
+.pts div::before { content: "+"; font-family: var(--mono); color: var(--g); }
+.pts b { color: var(--t); font-weight: 600; }
+.term { border: 1px solid var(--l2); background: #010201; }
+.term .tb { display: flex; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--l2); font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--t3); }
+.term pre { padding: 24px 22px 30px; font-family: var(--mono); font-size: 14px; line-height: 1.85; color: var(--gl); min-height: 330px; white-space: pre-wrap; }
+.term .r { color: var(--red); } .term .d { color: var(--t3); } .term .c { display: inline-block; width: 9px; height: 16px; background: var(--g); vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--l2); border: 1px solid var(--l2); margin-top: 40px; }
+.tiles div { background: var(--bg); padding: 20px 18px; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: background .2s; }
+.tiles div:hover { background: #06120b; }
+.tiles small { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; color: var(--t3); }
+.tiles b { font-weight: 600; font-size: 15px; line-height: 1.35; }
+.tiles .lk small { color: #fbbf24; }
+.key { display: inline-flex; gap: 8px; align-items: center; margin-top: 30px; font-family: var(--mono); font-size: 13px; color: var(--t2); letter-spacing: 1px; }
+.key kbd { font-family: var(--mono); color: var(--t); border: 1px solid var(--l3); border-bottom-width: 3px; padding: 4px 10px; font-size: 13px; }
+
+.dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--l2); border: 1px solid var(--l2); }
+.dl > div { background: var(--bg); padding: 36px 34px; display: flex; flex-direction: column; gap: 14px; min-height: 290px; }
+.dl small { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: #fbbf24; }
+.dl h3 { font-family: var(--head); font-weight: 900; font-size: 34px; text-transform: uppercase; }
+.dl p { color: var(--t2); line-height: 1.6; max-width: 42ch; }
+.dl .btn { margin-top: auto; align-self: flex-start; }
+.req { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; font-family: var(--mono); }
+.req div { padding: 16px 0; border-top: 1px solid var(--l2); font-size: 11px; letter-spacing: 2px; color: var(--t3); }
+.req div + div { padding-left: 18px; border-left: 1px solid var(--l); }
+.req b { display: block; color: var(--t); font-family: var(--head); font-size: 20px; letter-spacing: 0; margin-top: 4px; }
+
+.faq { border-top: 1px solid var(--l2); }
+details { border-bottom: 1px solid var(--l); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 70px 1fr 40px; gap: 24px; padding: 24px 0; font-size: 19px; font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { color: var(--g); }
+summary span { font-family: var(--mono); font-size: 12px; color: var(--t3); letter-spacing: 2px; font-weight: 400; padding-top: 4px; }
+summary::after { content: "[+]"; font-family: var(--mono); font-size: 14px; color: var(--g); font-weight: 400; }
+details[open] summary::after { content: "[–]"; }
+details p { padding: 0 40px 26px 94px; color: var(--t2); line-height: 1.7; max-width: 80ch; }
+
+footer { position: relative; z-index: 1; margin-top: 120px; padding: 56px 0 80px; border-top: 1px solid var(--l2); }
+footer .w { display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: start; }
+.fl { display: flex; align-items: center; gap: 18px; font-family: var(--head); font-weight: 900; font-size: 40px; letter-spacing: 3px; color: var(--t); }
+.fl img { width: 64px; height: 64px; filter: drop-shadow(0 0 14px rgba(34,197,94,.5)); }
+.fl small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 3px; color: var(--t3); margin-top: 6px; }
+.legal { justify-self: end; max-width: 560px; text-align: right; }
+.legal .cp { font-size: 16px; font-weight: 600; color: var(--t); }
+.legal p { margin-top: 12px; color: var(--t2); font-size: 14px; line-height: 1.65; }
+.legal .lk { margin-top: 18px; display: flex; gap: 22px; justify-content: flex-end; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; }
+footer a { color: var(--g); } footer a:hover { color: var(--t); }
+
+/* ── светлина в мрежата около мишката ── */
+#glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background-image: linear-gradient(rgba(34,197,94,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(220px circle at var(--x, -999px) var(--y, -999px), #000, transparent 70%);
+          mask-image: radial-gradient(220px circle at var(--x, -999px) var(--y, -999px), #000, transparent 70%); }
+body.mv #glow { opacity: 1; }
+/* ── голямата снимка се отваря при скрол ── */
+.big { transform: perspective(1400px) rotateX(calc(var(--p, 1) * 16deg)) scale(calc(1 - var(--p, 1) * .1)); transform-origin: 50% 0; will-change: transform; }
+/* ── DODO FLASH ── */
+.fl-card { position: relative; }
+.fl-card .flogo { position: absolute; top: 30px; right: 30px; width: 74px; height: 74px; filter: drop-shadow(0 0 18px rgba(34,197,94,.45)); }
+.usb { margin-top: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--t3); }
+.usb .bar { height: 6px; margin-top: 8px; background: #0b1a12; border: 1px solid var(--l2); position: relative; overflow: hidden; }
+.usb .bar i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--g) 0 8px, #15803d 8px 10px); transform-origin: left; animation: wr 6s cubic-bezier(.5,0,.3,1) infinite; }
+@keyframes wr { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
+.usb .st { display: flex; justify-content: space-between; margin-top: 8px; }
+.usb .st b { color: var(--g); font-weight: 400; }
+
+@media (max-width: 1000px) { footer .w { grid-template-columns: 1fr; } .legal { justify-self: start; text-align: left; } .legal .lk { justify-content: flex-start; } }
+
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  :root { --rail: 0px; }
+  .w { width: calc(100vw - 40px); }
+  .top nav, .rail, .bot { display: none; } .top { padding: 0 20px; } .top .clk { margin-left: auto; }
+  .hero .w, .two, .duo, .dl { grid-template-columns: 1fr; }
+  .reticle { max-width: 380px; margin: 0 auto; order: -1; }
+  .row { grid-template-columns: 1fr; gap: 8px; } .row .s { justify-self: start; }
+  .tiles { grid-template-columns: 1fr 1fr; } .req, .read { grid-template-columns: 1fr 1fr; }
+  .read div + div, .req div + div { padding-left: 0; border-left: 0; }
+  summary { grid-template-columns: 1fr 40px; } summary span { display: none; } details p { padding-left: 0; }
+  .mod { padding-top: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } .fig .fr img { clip-path: none; } #boot { display: none; } }
+</style>
+</head>
+<body>
+
+<div id="boot" aria-hidden="true"><pre id="bootTxt"></pre></div>
+
+<div class="hud" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+<header class="top">
+  <a class="logo" href="#top"><img src="logo.png" alt="">DODO <span class="g">OS</span></a>
+  <nav id="nav">
+    <a href="#desktop" data-n="01">ДЕСКТОП</a>
+    <a href="#apps" data-n="02">ПРОГРАМИ</a>
+    <a href="#safe" data-n="03">ЗАЩИТА</a>
+    <a href="#recovery" data-n="04">RECOVERY</a>
+    <a href="#download" data-n="05">ИЗТЕГЛЯНЕ</a>
+  </nav>
+  <span class="clk" id="clk">--:--:--</span>
+</header>
+<div class="rail l" aria-hidden="true">DODO OS // <b>BETA</b> // БЕЗ РЕКЛАМИ // БЕЗ СЛЕДЕНЕ</div>
+<div class="rail r" aria-hidden="true">СКРОЛ <b id="pct">000</b>% // МОДУЛ <b id="mn">00</b>/05</div>
+<div class="bot" aria-hidden="true"><span class="ok">СИСТЕМАТА Е НАРЕД</span><span id="date">--.--.----</span></div>
+
+<div id="glow" aria-hidden="true"></div>
+<main>
+<section class="hero" id="top">
+  <div class="w">
+    <div>
+      <div class="id rv"><span>СИСТЕМА</span><b>DODO OS</b><span>СЪСТОЯНИЕ</span><b>BETA ТЕСТ</b></div>
+      <h1 class="rv">DODO<span class="os">OS</span></h1>
+      <p class="p rv">Палиш компютъра — и си в <b>DODO</b>. Без чужди менюта и без бъркотия. Ядрото, докът, прозорците и програмите са в един стил.</p>
+      <div class="cta rv">
+        <a class="btn" href="#download">Изтегляне <span class="k">↓</span></a>
+        <a class="btn o" href="#desktop">Виж системата</a>
+      </div>
+      <div class="read rv">
+        <div>ЦЕНА<b>0 €</b></div>
+        <div>РЕКЛАМИ<b>0</b></div>
+        <div>ЕЗИК<b>BG</b></div>
+        <div>СЛЕДЕНЕ<b>НЕ</b></div>
+      </div>
+    </div>
+    <div class="reticle rv" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="196" stroke="#0f2a1b"/>
+        <g class="sp"><circle cx="200" cy="200" r="180" stroke="#1d4a31" stroke-dasharray="2 10"/>
+          <path d="M200 14v14M200 372v14M14 200h14M372 200h14" stroke="#22c55e"/></g>
+        <path d="M60 60h26M60 60v26M340 60h-26M340 60v26M60 340h26M60 340v-26M340 340h-26M340 340v-26" stroke="#2f7a4f"/>
+      </svg>
+      <div id="dodo-hero-core"></div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="desktop">
+  <div class="w">
+    <div class="mh"><span class="n">01</span><span>ДЕСКТОП</span><span class="ln"></span><span>01/05</span></div>
+    <h2 class="rv">Самият DODO <span class="g">е десктопът.</span></h2>
+    <p class="p rv">Програмите се отварят на мястото на DODO прозорците. Натиснеш „—“ и се прибират в лентата вляво. Едно цъкване и се връщат.</p>
+    <figure class="fig big"><div class="fr"><span class="scan"></span><img src="img/desktop.webp" alt="Десктопът на DODO OS" loading="lazy"></div>
+      <figcaption><span><b>FIG.01</b> — ДЕСКТОП</span><span>DODO OS</span></figcaption></figure>
+    <div class="duo">
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/boot.webp" alt="Пускане" loading="lazy"></div>
+        <figcaption><span><b>FIG.02</b> — ПУСКАНЕ</span><span>ЯДРОТО СЕ СГЛОБЯВА</span></figcaption></figure>
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/lock.webp" alt="Вход" loading="lazy"></div>
+        <figcaption><span><b>FIG.03</b> — ВХОД</span><span>САМО ТВОЯТА ПАРОЛА</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="apps">
+  <div class="w">
+    <div class="mh"><span class="n">02</span><span>ПРОГРАМИ</span><span class="ln"></span><span>02/05</span></div>
+    <h2 class="rv">Всичко нужно <span class="g">вече е вътре.</span></h2>
+    <p class="p rv" style="margin-bottom:50px">Не търсиш, не инсталираш. Отваряш от дока и работиш.</p>
+    <div class="spec">
+      <div class="row rv"><span class="i">02.1</span><h3>Офис</h3><p>Документи, таблици и презентации с позната лента с бутони. Отваря и записва <b>.docx .xlsx .pptx</b>. Тъмен на екрана, бял при печат.</p><span class="s">ГОТОВО</span></div>
+      <div class="row rv"><span class="i">02.2</span><h3>Браузър</h3><p>Бърз, с блокиране на рекламите. Без акаунти и без следене. Изглежда като прозорец на DODO.</p><span class="s">ГОТОВО</span></div>
+      <div class="row rv"><span class="i">02.3</span><h3>Музика</h3><p>DODO BEAT, плейърът и свалянето на любимото — в един стил.</p><span class="s">ГОТОВО</span></div>
+      <div class="row rv"><span class="i">02.4</span><h3>Файлове</h3><p>Документи, снимки и флашки — подредени, с преглед и търсене. Флашката се вади безопасно с едно цъкване.</p><span class="s">ГОТОВО</span></div>
+      <div class="row rv"><span class="i">02.5</span><h3>Обновления</h3><p>Едно „ОБНОВИ СЕГА“ за системата, DODO и браузъра. Преди всяко се пази точка за връщане.</p><span class="s y">В РАБОТА</span></div>
+    </div>
+    <div class="duo">
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/office.webp" alt="Офис" loading="lazy"></div>
+        <figcaption><span><b>FIG.04</b> — ОФИС · ДОКУМЕНТ</span><span>.DOCX</span></figcaption></figure>
+      <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/browser.webp" alt="Браузър" loading="lazy"></div>
+        <figcaption><span><b>FIG.05</b> — БРАУЗЪР</span><span>БЕЗ РЕКЛАМИ</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="safe">
+  <div class="w">
+    <div class="mh"><span class="n">03</span><span>ЗАЩИТА</span><span class="ln"></span><span>03/05</span></div>
+    <div class="two">
+      <div>
+        <h2 class="rv">Системата <span class="g">се пази сама.</span></h2>
+        <p class="p rv">Една грешна команда не може да изтрие компютъра ти.</p>
+        <div class="pts">
+          <div class="rv"><span><b>Защита на диска.</b> Командите, които трият системата или стартирането, се спират. Нормалната работа си върви.</span></div>
+          <div class="rv"><span><b>Само с права.</b> Програмите не пипат дяловете без твое разрешение.</span></div>
+          <div class="rv"><span><b>При кражба.</b> Опасните действия в Recovery искат паролата на акаунта.</span></div>
+          <div class="rv"><span><b>Без следене.</b> Без реклами и чужди акаунти. Данните ти остават при теб.</span></div>
+        </div>
+      </div>
+      <div class="term rv">
+        <div class="tb"><span>ЗАЩИТА НА ДИСКА</span><span>АКТИВНА</span></div>
+        <pre id="term"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="recovery">
+  <div class="w">
+    <div class="mh"><span class="n">04</span><span>RECOVERY</span><span class="ln"></span><span>04/05</span></div>
+    <div class="two">
+      <div>
+        <h2 class="rv">Нещо се счупи? <span class="g">Оправя се.</span></h2>
+        <p class="p rv">Отделно от системата, на свой дял. Работи дори когато DODO OS не тръгва. Ако системата я няма — влиза само.</p>
+        <div class="key rv"><kbd>Ctrl</kbd> при пускане <span style="color:var(--t3)">→</span> <kbd>R</kbd></div>
+        <div class="tiles">
+          <div class="rv"><small>R.01</small><b>Върни предишна версия</b></div>
+          <div class="rv lk"><small>R.02 · ПАРОЛА</small><b>Преинсталирай, файловете остават</b></div>
+          <div class="rv lk"><small>R.03 · ПАРОЛА</small><b>Спаси файловете на флашка</b></div>
+          <div class="rv"><small>R.04</small><b>Нова парола с DODO ID</b></div>
+          <div class="rv"><small>R.05</small><b>Провери диска</b></div>
+          <div class="rv lk"><small>R.06 · ПАРОЛА</small><b>Терминал</b></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:26px">
+        <figure class="fig"><div class="fr"><span class="scan"></span><img src="img/recovery.webp" alt="Recovery" loading="lazy"></div>
+          <figcaption><span><b>FIG.06</b> — RECOVERY</span><span>КАКВО ДА ОПРАВИМ?</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mod" id="download">
+  <div class="w">
+    <div class="mh"><span class="n">05</span><span>ИЗТЕГЛЯНЕ</span><span class="ln"></span><span>05/05</span></div>
+    <h2 class="rv">Вземи <span class="g">DODO OS.</span></h2>
+    <p class="p rv" style="margin-bottom:50px">Безплатно. Сега тече бета тест — първото публично издание излиза веднага след него.</p>
+    <div class="dl rv">
+      <div class="fl-card"><img class="flogo" src="flash.png" alt=""><small>■ СКОРО</small><h3>DODO FLASH</h3><p>Най-лесно. Сваля DODO OS, проверява я и я записва на флашка вместо теб. За Windows, Mac и Linux.</p><div class="usb" aria-hidden="true"><div class="st"><span>ЗАПИСВАНЕ НА ФЛАШКА</span><b id="usbs">СВАЛЯНЕ</b></div><div class="bar"><i></i></div></div><a class="btn" aria-disabled="true">Скоро</a></div>
+      <div><small>■ СКОРО</small><h3>ISO файл</h3><p>За напреднали. Записваш го сам на флашка от 8 GB, пускаш компютъра от нея и инсталираш.</p><a class="btn" aria-disabled="true">Скоро</a></div>
+    </div>
+    <div class="req rv">
+      <div>ПРОЦЕСОР<b>64-bit</b></div>
+      <div>ПАМЕТ<b>4 GB</b></div>
+      <div>ДИСК<b>32 GB</b></div>
+      <div>СТАРТИРАНЕ<b>UEFI</b></div>
+    </div>
+
+    <div class="mh" style="margin:120px 0 20px"><span class="n">—</span><span>ВЪПРОСИ</span><span class="ln"></span></div>
+    <div class="faq">
+      <details><summary><span>Q.01</span>Наистина ли е безплатно?</summary><p>Да. Без абонамент, без реклами, без скрити плащания.</p></details>
+      <details><summary><span>Q.02</span>Ще изтрие ли файловете ми?</summary><p>Инсталирането на чист диск го изтрива, затова първо запази важното. След това обновленията и преинсталирането от Recovery пазят файловете ти.</p></details>
+      <details><summary><span>Q.03</span>Ще върви ли на стар компютър?</summary><p>Направена е да е лека. 64-битов процесор, 2–4 GB памет и UEFI стигат.</p></details>
+      <details><summary><span>Q.04</span>Отваря ли файлове от Word и Excel?</summary><p>Да. Офисът отваря и записва .docx, .xlsx и .pptx.</p></details>
+      <details><summary><span>Q.05</span>Какво е DODO?</summary><p>Личният помощник на компютъра — говориш му и той върши. В DODO OS той е самият десктоп. Има го и като програма за Windows, Mac и Linux.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="fl"><img src="logo.png" alt=""><div>DODO <span class="g">OS</span><small>БЕЗПЛАТНО · БЕЗ РЕКЛАМИ · БЕЗ СЛЕДЕНЕ</small></div></div>
+    <div class="legal">
+      <div class="cp">© 2026 Габриел Жечев. Всички права запазени.</div>
+      <p>DODO OS и DODO са безплатни, но не са с отворен код. Името, логото, ядрото, видът, звуците, текстовете и кодът на DODO са собственост на Габриел Жечев и са защитени от Закона за авторското право и сродните му права и от международните договори. Без писмено разрешение не се позволява копиране, промяна, продажба или влагане в друг продукт. Включените програми на трети страни са под своите собствени лицензи.</p>
+      <div class="lk"><a href="license.html">ЛИЦЕНЗ</a><a href="https://gpsn0w.github.io/DODO/">DODO ЗА WINDOWS · MAC · LINUX</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="three.min.js"></script>
+<script src="hero-core.js"></script>
+<script src="bg-field.js"></script>
+<script>
+const $ = s => document.querySelector(s), p2 = n => String(n).padStart(2, '0');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+  const b = $('#boot'), t = $('#bootTxt');
+  let seen = false; try { seen = !!sessionStorage.dodoBoot; sessionStorage.dodoBoot = 1; } catch (_) {}
+  if (reduce || seen) { b.remove(); return; }
+  const L = ['DODO OS', '', 'ядро ............ <b>OK</b>', 'защита диска .... <b>OK</b>', 'recovery ........ <b>OK</b>', 'десктоп ......... <b>OK</b>'];
+  let i = 0; const tick = () => { t.innerHTML = L.slice(0, ++i).join('\n'); if (i < L.length) setTimeout(tick, 120); else setTimeout(() => b.classList.add('gone'), 260); };
+  tick(); setTimeout(() => b.classList.add('gone'), 2500);
+})();
+const clk = $('#clk'), dt = $('#date');
+const tm = () => { const d = new Date(); clk.textContent = p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); dt.textContent = p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear(); };
+tm(); setInterval(tm, 1000);
+const ids = ['desktop', 'apps', 'safe', 'recovery', 'download'], links = [...document.querySelectorAll('#nav a')];
+const onScroll = () => {
+  const h = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  $('#pct').textContent = String(Math.round(scrollY / h * 100)).padStart(3, '0');
+  let m = -1; ids.forEach((id, k) => { if (document.getElementById(id).getBoundingClientRect().top < innerHeight * .45) m = k; });
+  $('#mn').textContent = p2(m + 1); links.forEach((a, k) => a.classList.toggle('on', k === m));
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.mod, .fig, .rv').forEach(el => io.observe(el));
+const term = $('#term'), T = [
+  ['$', 'изтрий системата'], ['r', 'DODO пази системата.'], ['d', 'Това би развалило компютъра — спряно.'], ['', ''],
+  ['$', 'изтрий целия диск'], ['r', 'DODO пази системата.'], ['d', 'Спряно. Файловете ти са наред.'], ['', '']];
+let typed = false;
+new IntersectionObserver(es => { if (!es[0].isIntersecting || typed) return; typed = true;
+  let out = '', li = 0, ci = 0;
+  const step = () => {
+    if (li >= T.length) { term.innerHTML = out + '$ <span class="c"></span>'; return; }
+    const [k, s] = T[li];
+    if (k === '$') { if (ci <= s.length) { term.innerHTML = out + '$ ' + s.slice(0, ci) + '<span class="c"></span>'; ci++; return setTimeout(step, reduce ? 0 : 38); } out += '$ ' + s + '\n'; }
+    else out += (k ? '<span class="' + k + '">' + s + '</span>' : s) + '\n';
+    li++; ci = 0; term.innerHTML = out; setTimeout(step, k === '$' ? 260 : 90);
+  }; step();
+}, { threshold: .4 }).observe(term);
+
+// светлината около мишката
+if (matchMedia('(pointer:fine)').matches && !reduce) {
+  const g = document.getElementById('glow');
+  addEventListener('pointermove', e => { g.style.setProperty('--x', e.clientX + 'px'); g.style.setProperty('--y', e.clientY + 'px'); document.body.classList.add('mv'); }, { passive: true });
+  document.addEventListener('pointerleave', () => document.body.classList.remove('mv'));
+}
+// голямата снимка се изправя докато скролваш
+const big = document.querySelector('.big');
+const bigTick = () => { const r = big.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (r.top - innerHeight * .15) / (innerHeight * .75))); big.style.setProperty('--p', reduce ? 0 : p.toFixed(3)); };
+addEventListener('scroll', bigTick, { passive: true }); bigTick();
+// заглавията се „декодират“
+const CH = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЮЯ0123456789#%/<>[]';
+const scramble = el => {
+  const nodes = []; const walk = n => n.childNodes.forEach(c => c.nodeType === 3 ? nodes.push([c, c.textContent]) : walk(c)); walk(el);
+  const t0 = performance.now(), D = 900;
+  const f = now => { const k = Math.min(1, (now - t0) / D);
+    nodes.forEach(([n, txt]) => { const fix = Math.floor(txt.length * k); n.textContent = txt.slice(0, fix) + txt.slice(fix).replace(/[^\s.,?!—]/g, () => CH[Math.random() * CH.length | 0]); });
+    if (k < 1) requestAnimationFrame(f); else nodes.forEach(([n, txt]) => n.textContent = txt); };
+  requestAnimationFrame(f);
+};
+if (!reduce) { const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target); so.unobserve(e.target); } }), { threshold: .5 });
+  document.querySelectorAll('h2, .dl h3').forEach(el => so.observe(el)); }
+// етапите на DODO FLASH
+const us = document.getElementById('usbs'), bar = document.querySelector('.usb .bar i');
+setInterval(() => { const a = bar.getAnimations()[0]; const t = a ? (a.currentTime % 6000) / 6000 : 0;
+  us.textContent = t < .25 ? 'СВАЛЯНЕ' : t < .4 ? 'ПРОВЕРКА' : t < .7 ? 'ЗАПИСВАНЕ' : 'ГОТОВО ✓'; }, 200);
+</script>
+</body>
+</html>
