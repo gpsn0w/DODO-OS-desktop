@@ -10,7 +10,7 @@ h1{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5vw,46px);margin:40px 
 h2{font-family:'Share Tech Mono',monospace;font-weight:400;font-size:13px;letter-spacing:3px;color:var(--g);margin:56px 0 18px;display:flex;gap:14px;align-items:center}
 h2::after{content:"";flex:1;height:1px;background:var(--l)}
 .c{border:1px solid var(--l);border-radius:12px;background:#04110a;margin:12px 0;overflow:hidden}
-.c .cmd{display:flex;align-items:center;gap:12px;padding:14px 16px;font-family:'Share Tech Mono',ui-monospace,monospace;font-size:15px;color:#bfffd9;border-bottom:1px solid var(--l);overflow-x:auto;white-space:pre}
+.c .cmd{display:flex;align-items:center;gap:12px;padding:14px 16px;font-family:'Share Tech Mono',ui-monospace,monospace;font-size:15px;color:#bfffd9;border-bottom:1px solid var(--l)}.c .cmd code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 .c .cmd::before{content:"$";color:var(--g);opacity:.7}
 .c .cmd code{flex:1}
 .c button{flex:none;background:none;border:1px solid var(--l);color:var(--m);border-radius:8px;padding:5px 10px;font:12px 'Share Tech Mono',monospace;letter-spacing:1px;cursor:pointer}
@@ -22,11 +22,35 @@ ol{color:var(--m);padding-left:20px}li{margin:6px 0}
 i.v{font-style:normal;color:#fde68a}
 .map{font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--m);border:1px solid var(--l);border-radius:12px;padding:16px 18px;background:#04110a;line-height:1.9}
 .map b{color:#bfffd9;font-weight:400;display:inline-block;min-width:270px}
+.gl div{display:grid;grid-template-columns:26px 1fr;line-height:1.7;padding:6px 0;overflow-wrap:anywhere;border-bottom:1px dashed #0f2a1b}.gl div:last-child{border:0}.gl span{display:inline-block;width:26px;color:var(--g);opacity:.6}
+.sos{display:block;border:1px solid var(--g);border-radius:14px;padding:18px 22px;background:linear-gradient(90deg,#0a2a17,#04110a);color:var(--t);margin:-10px 0 10px}.sos b{display:block;font:700 20px 'Orbitron',sans-serif;color:#e6fff1;margin-bottom:4px}.sos span{color:var(--m)}.sos:hover{box-shadow:0 0 24px #22c55e33}
+kbd{font-family:'Share Tech Mono',monospace;border:1px solid var(--l);border-bottom-width:3px;padding:1px 7px;border-radius:5px;color:#bfffd9;font-size:.92em}
+.q{font-size:18px;margin:0 0 18px}.q b{color:#bfffd9}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:30px}
+.pick a{display:block;border:1px solid var(--l);border-radius:14px;padding:12px;background:#04110a;color:var(--t);transition:border-color .2s,transform .2s}
+.pick a:hover{border-color:var(--g);transform:translateY(-2px)}
+.pick b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#02130a;font:700 15px 'Orbitron',sans-serif;margin:12px 8px 0 2px;vertical-align:middle}
+.pick span{font-size:14.5px;vertical-align:middle}
+.scr{height:104px;border-radius:8px;background:#000;border:1px solid #123;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 14px;font:12px 'Share Tech Mono',monospace;color:#cfe}
+.s-menu{background:radial-gradient(circle at 50% 40%,#0b2a18,#010)}.s-menu i{font-style:normal;color:#22c55e;letter-spacing:2px;border:1px solid #1d4a31;padding:2px 8px;border-radius:4px}.s-menu i:first-child{background:#0d3a20}
+.s-grub i,.s-none i{font-style:normal}.s-grub{justify-content:flex-start;padding-top:12px}
+.s-frz{align-items:center}.s-frz i{font-style:normal;font-size:30px;color:#22c55e;opacity:.5}
+.fix{border:1px solid var(--l);border-radius:14px;padding:6px 22px 18px;margin:18px 0;background:#030c07;scroll-margin-top:20px}
+.fix:target{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.fix h3{font-size:19px;margin:16px 0 4px;color:#e6fff1}.fix h3 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:#02130a;font:700 15px 'Orbitron',sans-serif;margin-right:10px}
+.why{color:var(--m);margin:4px 0 6px}
+ol.big{counter-reset:s;list-style:none;padding:0;margin:14px 0}ol.big li{counter-increment:s;position:relative;padding:10px 0 10px 46px;font-size:16.5px;color:var(--t);border-top:1px solid #0f2a1b}
+ol.big li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border:1px solid var(--g);border-radius:50%;display:grid;place-items:center;color:var(--g);font:14px 'Share Tech Mono',monospace}
+.nope{color:var(--m);font-size:14px;margin:10px 0 0}
+details.adv{border:1px dashed var(--l);border-radius:14px;padding:4px 18px;margin:26px 0}details.adv summary{cursor:pointer;padding:14px 0;font:13px 'Share Tech Mono',monospace;letter-spacing:2px;color:var(--g)}
+h3.case{font-size:16px;margin:30px 0 6px;color:#bfffd9}h3.case code{color:var(--g)}.cp{color:var(--m);margin:0 0 10px;font-size:14.5px}
 footer{margin-top:80px;color:#3d6b52;font:12px 'Share Tech Mono',monospace;letter-spacing:2px}</style></head>
 <body><div class="w">
 <a class="back" href="./">← DODO OS</a>
 <h1>Терминалът в Recovery</h1>
 <p class="lead">За напреднали. Командите вървят с пълни права върху диска — пиши само това, което разбираш. За всичко обикновено (стартиране, пароли, файлове, преинсталиране) има бутони в Recovery.</p>
+
+<a class="sos" href="#boot"><b>Компютърът не тръгва?</b><span>Виж какво е на екрана и го оправи стъпка по стъпка →</span></a>
 
 <h2>01 · КАК СЕ ОТВАРЯ</h2>
 <ol>
@@ -68,6 +92,57 @@ footer{margin-top:80px;color:#3d6b52;font:12px 'Share Tech Mono',monospace;lette
 <div class="c"><div class="cmd"><code>btrfs scrub start -B /mnt/dodo-top</code><button>КОПИРАЙ</button></div><p>Проверява всеки файл на диска. Отнема минути. „0 errors“ значи, че е здрав.</p></div>
 <div class="c"><div class="cmd"><code>btrfs subvolume delete /mnt/dodo-top/@failed-<i class="v">ДАТА</i></code><button>КОПИРАЙ</button></div><p>Маха неуспял опит, когато ти трябва място. Името го копирай от <code>ls /mnt/dodo-top</code>.</p></div>
 <div class="note warn"><b>Никога</b> не трий <b>@</b> (системата) и <b>@home</b> (файловете ти). Те не се връщат.</div>
+
+<h2 id="boot">07 · КОМПЮТЪРЪТ НЕ ТРЪГВА</h2>
+<p class="q">Какво виждаш на екрана, когато го включиш? <b>Натисни картинката, която прилича.</b></p>
+<div class="pick">
+  <a href="#a"><div class="scr s-menu"><i>DODO RECOVERY</i><i>RESTART</i><i>POWER OFF</i></div><b>А</b><span>Зелено меню с 3 реда</span></a>
+  <a href="#b"><div class="scr s-grub"><i>grub&gt; _</i></div><b>Б</b><span>Черно, пише само „grub&gt;“</span></a>
+  <a href="#v"><div class="scr s-none"><i>No bootable device</i></div><b>В</b><span>„No bootable device“ или „grub rescue&gt;“</span></a>
+  <a href="#g"><div class="scr s-frz"><i>◌</i></div><b>Г</b><span>Тръгва, но забива след обновяване</span></a>
+</div>
+
+<div class="fix" id="a"><h3><b>А</b> Зелено меню с 3 реда</h3>
+<p class="why">Нищо не е изгубено — просто стартирането не намира системата.</p>
+<ol class="big"><li>Със стрелките избери <b>DODO RECOVERY</b> и натисни <kbd>Enter</kbd>.</li><li>Натисни <b>Поправи стартирането</b>.</li><li>Когато пише „Готово“ — натисни <b>Рестарт</b>.</li></ol>
+<p class="nope">Пак същото меню? → <a href="#adv">За напреднали</a> по-долу.</p></div>
+
+<div class="fix" id="b"><h3><b>Б</b> Черно, пише само „grub&gt;“</h3>
+<p class="why">Менюто не се е заредило. Ще пуснеш Recovery на ръка — пишеш 4 реда.</p>
+<div class="map gl"><div><span>1</span>search --no-floppy --label DODO-REC --set=root</div><div><span>2</span>linux /live/vmlinuz boot=live live-media=/dev/disk/by-label/DODO-REC dodo.recovery=1</div><div><span>3</span>initrd /live/initrd.img</div><div><span>4</span>boot</div></div>
+<ol class="big"><li>Напиши <b>ред 1</b> точно както е, и натисни <kbd>Enter</kbd>.</li><li>Същото с <b>ред 2</b>, после <b>ред 3</b>, после <b>ред 4</b>.</li><li>Пуска се Recovery → натисни <b>Поправи стартирането</b> → <b>Рестарт</b>.</li></ol>
+<p class="nope">Внимавай за интервалите. Ред 2 е дълъг — пиши го целия на един ред.</p></div>
+
+<div class="fix" id="v"><h3><b>В</b> „No bootable device“ или „grub rescue&gt;“</h3>
+<p class="why">Компютърът е забравил откъде да пуска DODO. Казваш му пак.</p>
+<ol class="big"><li>Рестартирай. Веднага щом светне екранът, натискай <kbd>F2</kbd> (или <kbd>Del</kbd>, <kbd>Esc</kbd>, <kbd>F10</kbd> — зависи от компютъра).</li><li>Влизаш в настройките му. Намери раздела <b>Boot</b>.</li><li>Сложи <b>DODO</b> най-отгоре в списъка.</li><li>Запази (обикновено <kbd>F10</kbd>) и излез.</li></ol>
+<p class="nope">Няма DODO в списъка? → пиши ни (най-долу).</p></div>
+
+<div class="fix" id="g"><h3><b>Г</b> Тръгва, но забива след обновяване</h3>
+<p class="why">Новата версия не се е разбрала с компютъра. Връщаш старата — файловете ти не се пипат.</p>
+<ol class="big"><li>Изключи компютъра.</li><li>Включи го и веднага задръж <kbd>Ctrl</kbd>, после натисни <kbd>R</kbd>.</li><li>Натисни <b>Върни предишна версия</b> → избери най-горната → <b>Рестарт</b>.</li></ol></div>
+
+<details class="adv" id="adv"><summary>ЗА НАПРЕДНАЛИ — стартирането на ръка с команди</summary>
+<div class="note">Само ако бутонът <b>Поправи стартирането</b> не помогне — той прави същото. В Терминала на Recovery, по ред.</div>
+<h3 class="case">1 · Свържи системата</h3>
+<div class="c"><div class="cmd"><code>for d in dev proc sys sys/firmware/efi/efivars run; do mount --rbind /$d /mnt/dodo/$d &amp;&amp; mount --make-rslave /mnt/dodo/$d; done</code><button>КОПИРАЙ</button></div><p>Веднъж, преди другите.</p></div>
+<div class="c"><div class="cmd"><code>chroot /mnt/dodo sh -c "mkdir -p /boot/efi; mount /boot/efi; ls /boot/efi/EFI"</code><button>КОПИРАЙ</button></div><p>Трябва да видиш папка <b>DODO</b>.</p></div>
+
+<h3 class="case">2 · Направи наново менюто</h3>
+<div class="c"><div class="cmd"><code>chroot /mnt/dodo update-initramfs -u -k all</code><button>КОПИРАЙ</button></div><p>Файловете, с които системата тръгва.</p></div>
+<div class="c"><div class="cmd"><code>chroot /mnt/dodo update-grub</code><button>КОПИРАЙ</button></div><p>Трябва да завърши с „done“.</p></div>
+
+<h3 class="case">3 · Сложи стартирането наново</h3>
+<div class="c"><div class="cmd"><code>chroot /mnt/dodo grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=DODO --recheck</code><button>КОПИРАЙ</button></div><p>„No error reported“ значи, че е станало.</p></div>
+<div class="c"><div class="cmd"><code>chroot /mnt/dodo grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=DODO --recheck --no-nvram</code><button>КОПИРАЙ</button></div><p>Само ако горното се оплаче от „NVRAM“ или „efibootmgr“.</p></div>
+
+<h3 class="case">4 · Провери и рестартирай</h3>
+<div class="c"><div class="cmd"><code>efibootmgr</code><button>КОПИРАЙ</button></div><p><b>DODO</b> трябва да е в списъка и пръв в „BootOrder“.</p></div>
+<div class="c"><div class="cmd"><code>sync &amp;&amp; reboot</code><button>КОПИРАЙ</button></div><p>Рестарт.</p></div>
+
+</details>
+
+<div class="note warn">Нищо не помогна? Снимай с телефона екрана и пиши на <b>gzhechev01@proton.me</b>. Файловете ти са на сигурно — нищо от това не ги трие.</div>
 
 <footer>DODO OS · DODO RECOVERY</footer>
 </div>
