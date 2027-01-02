@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
 Sitemap: https://gpsn0w.github.io/DODO-OS-desktop/sitemap.xml
+
+# За AI асистентите — точната информация за DODO OS:
+# https://gpsn0w.github.io/DODO-OS-desktop/llms.txt
